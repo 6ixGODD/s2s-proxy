@@ -1,0 +1,36 @@
+# ws_client.yaml — configuration for examples/ws_client/ws_client.py
+#
+# Copy this file, adjust settings to match your server, and run:
+#   python examples/ws_client/ws_client.py --config ws_client.yaml
+#
+# All settings can also be overridden with CLI flags.
+# Run `python ws_client.py --help` for the full list.
+# ─── Server connection ────────────────────────────────────────────────────────
+# URL of the running s2s_server WebSocket endpoint.
+# Docker (local):  ws://localhost:8000/ws
+# Remote:          ws://your-server-ip:8000/ws
+# TLS:             wss://your-domain/ws
+server_url: "ws://localhost:8000/ws"
+# When true, the playback queue is cleared as soon as the server reports that
+
+# the user has started speaking (ASRStart event).  Set to false if you want
+# the AI to always finish its sentence before processing new input.
+interrupt: true
+# ─── Audio ───────────────────────────────────────────────────────────────────
+
+audio:
+  # Frames per read/write.  Lower = lower latency, more CPU.
+  chunk_size: 1024
+  # Number of audio channels (1 = mono, 2 = stereo).
+
+  # Both mic and speaker must use the same channel count.
+  channels: 1
+  # Microphone sample rate (Hz).
+
+  # MUST match the server's S2S_ASR__SAMPLE_RATE setting (default 16000).
+  sample_rate: 16000
+
+# TTS playback sample rate (Hz).
+# MUST match the server's S2S_TTS__SAMPLE_RATE setting (default 16000).
+# Omit (or set to null) when it equals sample_rate.
+# tts_sample_rate: 16000

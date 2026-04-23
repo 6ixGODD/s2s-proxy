@@ -1,0 +1,36 @@
+services:
+  s2s-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: s2s-server:latest
+    container_name: s2s-server
+    restart: unless-stopped
+    # All configuration comes from .env (copy .env.example → .env and fill in keys).
+
+    env_file:
+      - .env
+    ports:
+      - "${S2S_PORT:-8000}:${S2S_PORT:-8000}"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:${S2S_PORT:-8000}/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    # Resource limits — tune to your hardware and expected concurrency.
+
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    # Structured JSON logs go to stdout; collect with your log aggregator.
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"

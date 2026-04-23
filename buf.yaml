@@ -1,0 +1,57 @@
+version: v2
+# Local workspace definition.
+
+# This workspace consists of a single module rooted at ./python.
+modules:
+  - path: python
+    # Optional: If you ever want to publish this module to the Buf Schema Registry (BSR),
+# you can set a module name here, e.g.:
+# name: buf.build/your-org/your-module
+# Shared dependencies for all modules in this workspace.
+# Leave empty if you don't pull any external protos from BSR.
+deps: []
+# Default lint configuration for all modules.
+
+# STANDARD includes a sane set of rules, including enum-related checks.
+lint:
+  use:
+    - STANDARD
+  # Enforce that every enum's zero value ends with this suffix.
+
+  # Combined with ENUM_VALUE_PREFIX (included in STANDARD), this gives you:
+  #
+  #   enum HealthStatus {
+  #     HEALTH_STATUS_UNSPECIFIED = 0;
+  #     HEALTH_STATUS_HEALTHY     = 1;
+  #     ...
+  #   }
+  #
+  enum_zero_value_suffix: _UNSPECIFIED
+  # Service / RPC-related conventions.
+
+  rpc_allow_same_request_response: false
+  rpc_allow_google_protobuf_empty_requests: false
+  rpc_allow_google_protobuf_empty_responses: false
+  service_suffix: Service
+  # Keep built-in rules enabled. Set to true if you want to disable them
+
+  # and rely only on plugin rules (not recommended for most setups).
+  disable_builtin: false
+# Default breaking change configuration for all modules.
+
+breaking:
+  use:
+    - FILE
+  # Ignore unstable packages (e.g. v1alpha1, v1beta1) when checking for breakages.
+
+  ignore_unstable_packages: true
+  disable_builtin: false
+# Optional Buf plugins. Only needed if you add custom lint/breaking rules
+
+# implemented as plugins. Built-in enum rules already cover the UNSPECIFIED
+# + prefix style, so no plugin is required for that.
+plugins: []
+# Optional policies. You can reference local or remote (BSR-hosted) policies
+
+# to enforce organization-wide rules. Not needed for a single-project setup.
+policies: []

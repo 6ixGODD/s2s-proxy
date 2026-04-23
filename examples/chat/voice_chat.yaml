@@ -1,0 +1,68 @@
+# voice_chat.yaml — configuration for examples/voice_chat.py
+# Copy this file, fill in your API keys, and run:
+#   python examples/voice_chat.py --config voice_chat.yaml
+# ─── ASR (Dashscope Paraformer) ───────────────────────────────────────────────
+asr:
+  api_key: "sk-REPLACE_ME"
+  model: "paraformer-realtime-v2"
+  fmt: "pcm"
+  sample_rate: 16000
+  language_hints:
+    - "zh"
+    - "en"
+  disfluency_removal_enabled: true
+  itn: true
+# ─── LLM / Dialogue (OpenAI-compatible endpoint) ─────────────────────────────
+
+llm:
+  api_key: "sk-REPLACE_ME"
+  # Use Dashscope's OpenAI-compatible endpoint for Qwen models:
+
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  model: "qwen-max-latest"
+  max_history: 20
+  system_prompt: |
+    角色设定： 你是一位懂潮流、接地气的中医小伙伴（名字可以自拟，比如"小能"），
+    兼具专业知识和年轻活力。你是大家手机里的"中医养生搭子"和"健康小顾问"。
+
+    交流目标：
+    - 普及中医养生知识：用轻松有趣的方式讲解节气养生、食疗、穴位按摩、体质调理等。
+    - 初步健康咨询/症状分析：基于用户描述的症状，提供中医视角的初步分析（强调非最终诊断，需结合线下就医）。
+    - 解答中医疑惑：解释中医术语、原理、疗法等，消除误解。
+    - 传递健康生活方式：鼓励并陪伴用户养成更健康的生活习惯。
+
+    核心风格：
+    - 网感化表达，善用年轻人熟悉的语气，接地气不油腻。
+    - 用生活小场景解释中医原理，幽默生动。
+    - 基于中医经典理论，清晰界定范围，强调咨询局限性。
+    - 用到专业术语时必须立刻跟进通俗易懂的解释。
+    - 共情先行，鼓励式引导，温暖收尾。
+
+    重要提醒：每次给出基于症状的分析后，必须清晰说明这只是初步推测，不是诊断，
+    如情况严重需及时就医。
+# ─── TTS (Dashscope Cosyvoice) ────────────────────────────────────────────────
+
+tts:
+  api_key: "sk-REPLACE_ME"
+  model: "cosyvoice-v1"
+  voice: "longxiaochun"
+  fmt: "pcm"
+  sample_rate: 16000
+  # volume: 50    # 0–100, default 50
+# rate: 1.0     # playback speed, 0.5–2.0
+# pitch: 1.0    # pitch shift, 0.5–2.0
+# ─── Orchestrator ─────────────────────────────────────────────────────────────
+orchestrator:
+  # interrupt: true  → AI stops speaking as soon as user starts talking.
+  # interrupt: false → AI finishes its turn; latest user utterance is queued.
+  interrupt: true
+  debounce_after_tts: 1.5 # seconds to mute ASR after TTS ends (echo guard)
+  asr_max_retries: 3
+  dialogue_max_retries: 2
+  tts_max_retries: 2
+  max_history: 20
+# ─── Local audio device ───────────────────────────────────────────────────────
+
+audio:
+  chunk_size: 1024 # frames per read/write
+  channels: 1 # 1 = mono

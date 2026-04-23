@@ -1,0 +1,11 @@
+# Requirements for the examples/ demos
+#
+# These are NOT in the project's core dependencies.
+# Install with:
+#   pip install -r examples/requirements.txt
+#
+# On macOS you may first need: brew install portaudio
+# On Windows:  pip install pipwin && pipwin install pyaudio
+
+pyaudio>=0.2.14
+pyyaml>=6.0
